@@ -42,9 +42,11 @@ player_take_damage :: proc(p: ^Player, amount: int) {
     osignals.signal_emit(&p.health_changed, data)
 }
 
-ui_player_health :: proc(data: HealthStruct) {
+player_health_updated :: proc(data: HealthStruct) {
     fmt.println("Current health: ", data.health)
+    fmt.println("Damage Taken: ", data.damage_taken)
 }
+
 
 main :: proc() {
     tracking_allocator: mem.Tracking_Allocator
@@ -65,9 +67,9 @@ main :: proc() {
     player_init(&player)
     defer player_destroy(&player)
 
-    osignals.signal_connect(&player.health_changed, ui_player_health)
+    osignals.signal_connect(&player.health_changed, player_health_updated)
 
     player_take_damage(&player, 10)
 
-    player_take_damage(&player, 10)
+    player_take_damage(&player, 20)
 }
